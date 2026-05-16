@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Bug Reporter</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">AI-powered issue tracker</p>
+          <h1>Smart Bug Reporter</h1>
+        </div>
+        <div class="health">
+          <span class="pulse"></span>
+          Live REST API + SQLite
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Issue stats">
+        <article>
+          <span id="statTotal">0</span>
+          <p>Total</p>
+        </article>
+        <article>
+          <span id="statOpen">0</span>
+          <p>Open</p>
+        </article>
+        <article>
+          <span id="statProgress">0</span>
+          <p>In progress</p>
+        </article>
+        <article>
+          <span id="statHigh">0</span>
+          <p>High severity</p>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <form id="issueForm" class="panel">
+          <div class="panel-heading">
+            <h2>Report a bug</h2>
+            <p>Submit details and let the backend summarize and classify it.</p>
+          </div>
+
+          <label>
+            Title
+            <input id="title" name="title" placeholder="Checkout page crashes after payment" required />
+          </label>
+
+          <label>
+            Reporter
+            <input id="reporter" name="reporter" placeholder="Priya S." />
+          </label>
+
+          <label>
+            Description
+            <textarea
+              id="description"
+              name="description"
+              placeholder="Steps to reproduce, expected result, actual result..."
+              rows="8"
+              required
+            ></textarea>
+          </label>
+
+          <button type="submit">
+            <span>Submit issue</span>
+          </button>
+          <p id="formMessage" class="message" role="status"></p>
+        </form>
+
+        <section class="panel issue-board">
+          <div class="panel-heading board-heading">
+            <div>
+              <h2>Issue dashboard</h2>
+              <p>Track severity, summaries, and workflow status.</p>
+            </div>
+            <select id="filter">
+              <option value="All">All issues</option>
+              <option value="Open">Open</option>
+              <option value="In Progress">In progress</option>
+              <option value="Resolved">Resolved</option>
+              <option value="High">High severity</option>
+            </select>
+          </div>
+          <div id="issues" class="issues"></div>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
